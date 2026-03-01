@@ -1,0 +1,17 @@
+<button onclick="startCamera()">Включить камеру</button>
+
+<video id="video" autoplay playsinline width="300"></video>
+
+<script>
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: true,
+      audio: true
+    });
+    document.getElementById("video").srcObject = stream;
+  } catch (err) {
+    alert("Доступ запрещён");
+  }
+}
+</script>
